@@ -1,0 +1,106 @@
+# ==== Genel Sistem Dosyaları ====
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ==== IDE / Editor ====
+.vscode/
+.idea/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ==== Log Dosyaları ====
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==== Node.js ====
+node_modules/
+lib-cov/
+coverage/
+.nyc_output/
+.pnpm-debug.log*
+package-lock.json
+
+# ==== React / Next.js ====
+.next/
+out/
+build/
+dist/
+.cache/
+*.tsbuildinfo
+
+# ==== HTML/CSS Geçici ====
+*.bak
+*.tmp
+*.temp
+
+# ==== Python ====
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+
+# ==== Java ====
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+replay_pid*
+
+# ==== Maven ====
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# ==== Gradle ====
+.gradle/
+build/
+
+# ==== Test / Coverage ====
+coverage/
+*.lcov
+.nyc_output/
+
+# ==== Docker / CI ====
+*.pid
+*.seed
+*.pid.lock
+docker-compose.override.yml
+
+# ==== MacOS ====
+.AppleDouble
+.LSOverride
+
+# ==== Windows ====
+$RECYCLE.BIN/
+
+# ==== Son ek ====
+*.bak
+*.swp
+*.swo
