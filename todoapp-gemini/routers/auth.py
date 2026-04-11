@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, Request,status
 from pydantic import BaseModel, Field
-from models import User
+from ..models import User
 from passlib.context import CryptContext
-from database import SessionLocal
+from ..database import SessionLocal
 from typing import Annotated
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
@@ -16,7 +16,7 @@ router = APIRouter(
     tags=["auth"]
     )
 
-templates = Jinja2Templates(directory="templates")
+templates = Jinja2Templates(directory="app/templates")
 
 SECRET_KEY = "9yr75jx1y7hkhhd5ribme2li3145bpns9yr75jx1y7hkhhd5ribme2li3145bpns"
 ALGORITHM = "HS256"

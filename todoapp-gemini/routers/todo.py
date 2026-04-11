@@ -2,8 +2,8 @@ from fastapi.responses import RedirectResponse
 from starlette import status
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Path, Request
 from sqlalchemy.orm import Session
-from models import Base, Todo
-from database import engine, SessionLocal
+from ..models import Base, Todo
+from ..database import engine, SessionLocal
 from typing import Annotated
 from pydantic import BaseModel, Field
 from routers.auth import get_current_user
@@ -21,7 +21,7 @@ router = APIRouter(
     prefix="/todo",
     tags=["todo"])
 
-templates = Jinja2Templates(directory="templates")
+templates = Jinja2Templates(directory="app/templates")
 
 
 class TodoRequest(BaseModel):
