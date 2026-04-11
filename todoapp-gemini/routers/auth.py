@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException,status
+from fastapi import APIRouter, Depends, HTTPException, Request,status
 from pydantic import BaseModel, Field
 from models import User
 from passlib.context import CryptContext
@@ -9,11 +9,14 @@ from sqlalchemy.exc import IntegrityError
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from jose import JWTError, jwt
 from datetime import datetime, timedelta, timezone
+from fastapi.templating import Jinja2Templates
 
 router = APIRouter(
     prefix="/auth",
     tags=["auth"]
     )
+
+templates = Jinja2Templates(directory="templates")
 
 SECRET_KEY = "9yr75jx1y7hkhhd5ribme2li3145bpns9yr75jx1y7hkhhd5ribme2li3145bpns"
 ALGORITHM = "HS256"
@@ -74,6 +77,15 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_bearer)]):
     except JWTError:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
     
+
+@router.get("/login-page")
+def render_login_page(request : Request):
+    return templates.TemplateResponse("login.html", {"request": request})
+
+@router.get("/register-page")
+def render_register_page(request : Request):
+    return templates.TemplateResponse("register.html", {"request": request})
+
 
 
 @router.post("/", status_code=status.HTTP_201_CREATED)
