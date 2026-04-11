@@ -8,6 +8,13 @@ from typing import Annotated
 from pydantic import BaseModel, Field
 from routers.auth import get_current_user
 from fastapi.templating import Jinja2Templates
+from dotenv import load_dotenv
+import google.generativeai as genai
+import os
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
+import markdown
+from bs4 import BeautifulSoup
 
 
 router = APIRouter(
@@ -93,6 +100,7 @@ async def create_todo(user: user_dependency, db: db_dependency, todo_request: To
     if user is None:
         raise HTTPException(status_code=401, detail="Unauthorized")
     todo =Todo(**todo_request.dict(), owner_id = user.get("id"))
+    todo.description = create_todo_with_gemini(todo.description)
     db.add(todo)
     db.commit()
 
@@ -122,3 +130,23 @@ async def delete_todo(user: user_dependency, db: db_dependency, todo_id : int = 
     #db_dependency.query(Todo).filter(Todo.id == todo_id).delete()
     db.delete(todo)
     db.commit()
+
+def markdown_to_test(markdown_string: str):
+    html = markdown.markdown(markdown_string)
+    soup = BeautifulSoup(html, features="html.parser")
+    text = soup.get_text()
+    return text
+
+
+
+def create_todo_with_gemini(todo_string : str):
+    load_dotenv()
+    genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
+    llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0.5)
+    response =llm.invoke(
+        [
+            SystemMessage(content="You are a helpful assistant. When given a short todo item, create a longer and comprehensive description of that todo item, breaking it down into potential steps, goals, and considerations."),
+            HumanMessage(content=todo_string),
+        ]
+    )
+    return markdown_to_test(response.content)
